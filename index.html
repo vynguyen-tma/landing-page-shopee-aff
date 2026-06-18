@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Affiliate Page - Vy Nguyen</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+    <div class="container">
+        <h1>Vy Nguyen</h1>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h1>E-com Page</h1>
+        <p>Sản phẩm/dịch vụ tuyệt vời dành cho bạn.</p>
+        <!-- Ô tìm kiếm thêm vào đây -->
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Tìm kiếm sản phẩm..." onkeyup="if(event.key==='Enter') searchProducts()">
+            <button onclick="searchProducts()">🔍 Tìm</button>
+            <button onclick="clearSearch()">✖ Xóa</button>
+        </div>
+        <!-- Kết thúc ô tìm kiếm -->
+        <a href="https://shopee.vn/" target="_blank" class="btn">Mở Shopee !!!</a>
+    </div>
+</section>
+
+<!-- Các danh mục -->
+<div class="container">
+    <div class="features">
+        <div class="feature" onclick="renderProducts('hang-gia-dung', 1)">
+            <h3>🏠 Hàng Gia Dụng</h3>
+            <p>Đồ dùng nhà bếp, gia đình</p>
+        </div>
+        <div class="feature" onclick="renderProducts('do-cong-nghe', 1)">
+            <h3>💻 Đồ Công Nghệ</h3>
+            <p>Điện thoại, laptop, phụ kiện</p>
+        </div>
+        <div class="feature" onclick="renderProducts('hoa-my-pham', 1)">
+            <h3>🌸 Hóa, Mỹ Phẩm</h3>
+            <p>Chăm sóc sức khỏe, sắc đẹp</p>
+        </div>
+    </div>
+</div>
+
+<!-- Khu vực hiển thị sản phẩm -->
+<div id="product-grid" class="container" style="padding: 40px 0;"></div>
+
+<footer>
+    <p>&copy; 2026 Affiliate Page. All rights reserved.</p>
+</footer>
+
+<!-- Load dữ liệu và script -->
+<script src="products.js"></script>
+<script src="script.js"></script>
+<!-- Pop-up chi tiết sản phẩm -->
+<!-- Modal pop-up chi tiết sản phẩm -->
+<div id="productModal" class="modal" onclick="closeModalOutside(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <img id="modalImage" src="" alt="Sản phẩm" />
+        <h2 id="modalName">Tên sản phẩm</h2>
+        <p class="price" id="modalPrice">Giá</p>
+        <p id="modalDescription" style="color: #555; margin: 10px 0;">Mô tả sản phẩm sẽ hiển thị ở đây.</p>
+        <a href="#" id="modalBuyLink" target="_blank" class="btn-buy">Mua Ngay trên Shopee</a>
+    </div>
+</div>
+</body>
+</html>
